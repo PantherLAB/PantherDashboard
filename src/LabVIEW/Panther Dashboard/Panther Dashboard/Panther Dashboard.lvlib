@@ -285,6 +285,7 @@
 		<Item Name="Call The Create Error VI Creator Project.vi" Type="VI" URL="../Call The Create Error VI Creator Project.vi"/>
 		<Item Name="Calling mode--enum.ctl" Type="VI" URL="../Calling mode--enum.ctl"/>
 		<Item Name="Call the Create constant VI Creator by Reference.vi" Type="VI" URL="../Call the Create constant VI Creator by Reference.vi"/>
+		<Item Name="Close all opened modules.vi" Type="VI" URL="../Close all opened modules.vi"/>
 		<Item Name="Call the Error VI Creator by Reference.vi" Type="VI" URL="../Call the Error VI Creator by Reference.vi"/>
 	</Item>
 	<Item Name="OOP" Type="Folder">
@@ -297,5 +298,4 @@
 	<Item Name="Main.vi" Type="VI" URL="../Main.vi">
 		<Property Name="NI.LibItem.Scope" Type="Int">2</Property>
 	</Item>
-	<Item Name="Close all opened modules.vi" Type="VI" URL="../Close all opened modules.vi"/>
 </Library>
