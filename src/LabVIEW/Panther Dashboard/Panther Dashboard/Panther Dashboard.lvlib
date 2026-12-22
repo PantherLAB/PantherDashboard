@@ -35,7 +35,6 @@
 				<Item Name="Save Project Documentation Argument--cluster.ctl" Type="VI" URL="../Save Project Documentation Argument--cluster.ctl"/>
 				<Item Name="Register controls Mouse Enter Argument--cluster.ctl" Type="VI" URL="../Register controls Mouse Enter Argument--cluster.ctl"/>
 				<Item Name="Load Project From Path Argument--cluster.ctl" Type="VI" URL="../Load Project From Path Argument--cluster.ctl"/>
-				<Item Name="Add DQMH Module to Current Scan Argument--cluster.ctl" Type="VI" URL="../Add DQMH Module to Current Scan Argument--cluster.ctl"/>
 				<Item Name="Highlight Item Argument--cluster.ctl" Type="VI" URL="../Highlight Item Argument--cluster.ctl"/>
 				<Item Name="Update Status Argument--cluster.ctl" Type="VI" URL="../Update Status Argument--cluster.ctl"/>
 				<Item Name="Add new Module by Path Argument--cluster.ctl" Type="VI" URL="../Add new Module by Path Argument--cluster.ctl"/>
@@ -72,7 +71,6 @@
 			<Item Name="Save Project Documentation.vi" Type="VI" URL="../Save Project Documentation.vi"/>
 			<Item Name="Register controls Mouse Enter.vi" Type="VI" URL="../Register controls Mouse Enter.vi"/>
 			<Item Name="Load Project From Path.vi" Type="VI" URL="../Load Project From Path.vi"/>
-			<Item Name="Add DQMH Module to Current Scan.vi" Type="VI" URL="../Add DQMH Module to Current Scan.vi"/>
 			<Item Name="Highlight Item.vi" Type="VI" URL="../Highlight Item.vi"/>
 			<Item Name="Update Status.vi" Type="VI" URL="../Update Status.vi"/>
 			<Item Name="Add new Module by Path.vi" Type="VI" URL="../Add new Module by Path.vi"/>
