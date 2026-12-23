@@ -227,6 +227,7 @@
 		<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
 		<Property Name="NI.ClassItem.State" Type="Int">1082130944</Property>
 	</Item>
+	<Item Name="Convert Project Paths.vi" Type="VI" URL="../Convert Project Paths.vi"/>
 	<Item Name="Create Map Attribute.vi" Type="VI" URL="../Create Map Attribute.vi">
 		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">)!#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!%`!!!!"Q!%!!!!%E!Q`````QF"&gt;(2S;7*V&gt;'5!$E!Q`````Q6797RV:1!;1(1!!A!"!!)05G^P&gt;#""&gt;(2S;7*V&gt;'6T!)=!]1!!!!!!!!!#&amp;V"B&lt;H2I:8)A2'&amp;T;'*P98*E,GRW&lt;'FC&amp;UVB=#""&gt;(2S;7*V&gt;'5N,76O&gt;7UO9X2M!%^!&amp;A!&amp;"&amp;"B&gt;'A+47^E&gt;7RF6(FQ:2*.&lt;W2V&lt;'5A2'6T9X*J=(2J&lt;WY,2'6Q:7ZE:7ZD?4]'6'&amp;S:W6U!!V.98!A182U=GFC&gt;82F!"Z!&gt;!!#!!%!!B*3&lt;W^U)%&amp;U&gt;(*J9H6U:8-A37Y!!&amp;1!]!!-!!!!!!!!!!-!!!!!!!!!!!!!!!%!"!!&amp;!A!!?!!!!!!!!!!!!!!!!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!!!!!!%A!!!"!!!!!+!!!!!!%!"A!!!!!</Property>
 		<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
