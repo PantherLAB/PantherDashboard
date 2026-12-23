@@ -227,7 +227,15 @@
 		<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
 		<Property Name="NI.ClassItem.State" Type="Int">1082130944</Property>
 	</Item>
-	<Item Name="Convert Project Paths.vi" Type="VI" URL="../Convert Project Paths.vi"/>
+	<Item Name="Convert Project Paths.vi" Type="VI" URL="../Convert Project Paths.vi">
+		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">)!#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!&amp;E!!!!#Q!-1#%'=X2B&gt;(6T!!!,1!-!"'.P:'5!!""!-0````]'=W^V=G.F!!!71&amp;!!!Q!!!!%!!AFF=H*P=C"P&gt;81!"!!!!$Z!=!!?!!!J&amp;V"B&lt;H2I:8)A2'&amp;T;'*P98*E,GRW&lt;'FC$V"S&lt;WJF9X1O&lt;(:D&lt;'&amp;T=Q!,5(*P;G6D&gt;#"P&gt;81!&amp;E"1!!-!!!!"!!)):8*S&lt;X)A;7Y!!"*!)1R5&lt;S"3:7RB&gt;'FW:4]!!":!-P````]-5(*P;G6D&gt;#"1982I!!!_1(!!(A!!+2&gt;197ZU;'6S)%2B=WBC&lt;W&amp;S:#ZM&gt;GRJ9A^1=G^K:7.U,GRW9WRB=X-!#F"S&lt;WJF9X1A;7Y!!'%!]!!-!!-!"!!%!!5!"!!%!!1!"!!'!!=!#!!*!Q!!?!!!$1A!!!!!!!!!!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!3!!!!%!!!!"!!!!!3!!!.!!!!$!!!!!!!!!!!!!!"!!I!!!!!</Property>
+		<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
+		<Property Name="NI.ClassItem.Flags" Type="Int">0</Property>
+		<Property Name="NI.ClassItem.IsStaticMethod" Type="Bool">true</Property>
+		<Property Name="NI.ClassItem.MethodScope" Type="UInt">1</Property>
+		<Property Name="NI.ClassItem.Priority" Type="Int">1</Property>
+		<Property Name="NI.ClassItem.State" Type="Int">1082139152</Property>
+	</Item>
 	<Item Name="Create Map Attribute.vi" Type="VI" URL="../Create Map Attribute.vi">
 		<Property Name="NI.ClassItem.ConnectorPane" Type="Bin">)!#!!!!!!!)!"1!&amp;!!!-!%!!!@````]!!!!"!!%!!!%`!!!!"Q!%!!!!%E!Q`````QF"&gt;(2S;7*V&gt;'5!$E!Q`````Q6797RV:1!;1(1!!A!"!!)05G^P&gt;#""&gt;(2S;7*V&gt;'6T!)=!]1!!!!!!!!!#&amp;V"B&lt;H2I:8)A2'&amp;T;'*P98*E,GRW&lt;'FC&amp;UVB=#""&gt;(2S;7*V&gt;'5N,76O&gt;7UO9X2M!%^!&amp;A!&amp;"&amp;"B&gt;'A+47^E&gt;7RF6(FQ:2*.&lt;W2V&lt;'5A2'6T9X*J=(2J&lt;WY,2'6Q:7ZE:7ZD?4]'6'&amp;S:W6U!!V.98!A182U=GFC&gt;82F!"Z!&gt;!!#!!%!!B*3&lt;W^U)%&amp;U&gt;(*J9H6U:8-A37Y!!&amp;1!]!!-!!!!!!!!!!-!!!!!!!!!!!!!!!%!"!!&amp;!A!!?!!!!!!!!!!!!!!!!!!!$1M!!!!!!!!!!!!!!!!!!!!!!!!!!!!!%A!!!"!!!!!+!!!!!!%!"A!!!!!</Property>
 		<Property Name="NI.ClassItem.ExecutionSystem" Type="Int">-1</Property>
