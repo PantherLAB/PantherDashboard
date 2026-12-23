@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "**/src/LabVIEW/Panther Dashboard/Class/LabVIEWItem/**/*.vi": "labview-vi-class",
+        "**/src/LabVIEW/Panther Dashboard/Class/Library/**/*.vi": "labview-vi-class",
+        "**/src/LabVIEW/Panther Dashboard/Class/Project/**/*.vi": "labview-vi-class",
+        "**/src/LabVIEW/Panther Dashboard/Class/VI/Get Connector Pane.vi": "labview-vi-class",
+        "**/src/LabVIEW/Panther Dashboard/Panther Dashboard/Add Module To Project.vi": "labview-vi-class",
+        "**/src/LabVIEW/Unit Tests/Project Path Conversion/**/*.vi": "labview-vi-class"
+    }
+}
