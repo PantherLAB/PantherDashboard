@@ -8,15 +8,15 @@
 - **PantherLAB Scripting Tools**: Utilize a suite of scripts to streamline tasks like identifying launching module locations, finding event callers, create error and constant vis, etc.
 
 ## Team Collaboration and Source Control 
-**Panther Dashboard** generates a binary file, *pantherscan.target.bin*, located alongside your LabVIEW project. This file is critical for loading your project and DQMH modules.
+**Panther Dashboard** generates a binary file, *PantherScan.\<target\>.bin*, located alongside your LabVIEW project. This file is critical for loading your project and DQMH modules.
 
-⚠️ Important: This binary file utilizes absolute file paths for all project components (.lvproj), libraries (.lvlib), and VIs (.vi).
+🎉 **New:** *PantherScan.\<target\>.bin* now stores file paths **relative to the LabVIEW project** for project components (.lvproj), libraries (.lvlib), and VIs (.vi).
 
 When collaborating:
 
-Ensure all team members clone the repository to the identical absolute path on their local machines.
-Maintaining a consistent directory structure is required to ensure the dashboard loads correctly.
-      
+- Team members can clone the repository to any location on their local machines. An identical absolute path is no longer required.
+- Keep the folder structure inside the repository consistent, so that the relative paths still resolve.
+
 ## Getting Started
 1. Open your LabVIEW project.
 - (1) Navigate to Tools ➡️ (2) PantherLAB ➡️ (3) Panther Dashboard for DQMH

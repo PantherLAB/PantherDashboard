@@ -8,9 +8,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Almost every source file is a binary LabVIEW artifact (`.vi`, `.lvclass`, `.lvlib`, `.ctl`, `.lvproj`) — there is no conventional build/lint/test CLI in this repo. All development happens inside the LabVIEW IDE.
 
-## LabVIEW version — strict, no exceptions
+## LabVIEW version
 
-This project targets **LabVIEW 2020 (20.0)**, pinned by `src/LabVIEW/.lvversion` (`20.0`) and `LVVersion="20008000"` in `src/LabVIEW/Panther Dashboard for DQMH.lvproj`. **Never generate, edit, save, or mass-compile any VI/class/library/control against a different LabVIEW version.** If a `labview-mcp` agent reports multiple LabVIEW installations (`lvai_list_labview_installations`) or offers a version choice, always select 2020 (20.0) — never 2019, 2021, 2022, 2023, 2024, 2025, or any other version, even if it's the only one installed or the one currently running. If LabVIEW 2020 is not available in the environment, stop and ask the user rather than falling back to a different version — a VI saved from a newer LabVIEW cannot be reopened in 2020 and will corrupt this source tree.
+The source code **must be in LabVIEW 2020 (20.0)**, pinned by `src/LabVIEW/.lvversion` (`20.0`) and `LVVersion="20008000"` in `src/LabVIEW/Panther Dashboard for DQMH.lvproj`.
+
+Code **may be edited in LabVIEW 2024 or later**, on one condition: every file touched by the edit (VI, class, library, control, project) must be saved back to LabVIEW 2020 (Save for Previous Version, or `lvai_save_for_previous`) before it is committed. A file left in a newer version cannot be opened in LabVIEW 2020.
+
+- Do not change `.lvversion` or the project's `LVVersion`.
+- Do not mass-compile or re-save files that the change does not need.
+- If a file cannot be saved back to 2020, stop and tell the user.
 
 ## Working with LabVIEW code here
 
@@ -18,7 +24,7 @@ This project targets **LabVIEW 2020 (20.0)**, pinned by `src/LabVIEW/.lvversion`
   - new VI → `labview-vi-generator`; editing an existing VI → `labview-vi-editor`
   - new class/interface/library → `labview-class-generator`
   - DQMH module/event scripting → `labview-dqmh-module`
-  - unit tests → `labview-caraya-unit-test` (default framework; LUnit/VI Tester only if explicitly requested)
+  - unit tests → **LUnit**, via `labview-lunit-unit-test`. This project explicitly requires LUnit, overriding the plugin's Caraya default; do not use Caraya or VI Tester. Tests live in `src/LabVIEW/Unit Tests/`.
   - documentation → `labview-doc-generator`
 - Only open/close the `.lvproj` and swap subVIs from the orchestrating session, not from parallel agents (a project close saves LabVIEW's in-memory copy over the `.lvproj` on disk).
 - `src/LabVIEW/Panther Dashboard for DQMH.lvproj` is the main project; `src/LabVIEW/Test Project/To Test PDash.lvproj` is a sample DQMH project (with a Singleton and a Cloneable module) used to manually exercise Panther Dashboard itself.
@@ -46,7 +52,7 @@ Core code lives under `src/LabVIEW/Panther Dashboard/`:
   - `Project.lvclass` — represents the scanned LabVIEW project: holds refs, builds/reads the tree, converts module paths between absolute/relative, reads/writes the `PantherScan.<target>.bin` cache file.
   - `Library.lvclass` — represents a DQMH module (a `.lvlib`): public API VIs, HSE detection, dependency/open-state tracking.
   - `VI.lvclass`, `LabVIEWItem.lvclass` — lower-level wrappers around a VI/generic project item (name, path, tag, description).
-  - The DQMH module tree Panther Dashboard displays is built by scanning a project through these classes and caching the result to a `PantherScan.<target>.bin` file next to the `.lvproj` (one file per build target). That cache historically stored **absolute** paths (a known pain point for multi-developer repos needing an identical clone path — see `docs/Readme.md` "Team Collaboration and Source Control" and recent commits moving the cache toward relative paths); be aware of this when touching `Project.lvclass`'s path-conversion or scan-persistence VIs.
+  - The DQMH module tree Panther Dashboard displays is built by scanning a project through these classes and caching the result to a `PantherScan.<target>.bin` file next to the `.lvproj` (one file per build target). That cache stores paths **relative to the project**, so developers don't need an identical clone path (see `docs/Readme.md` "Team Collaboration and Source Control"), while the dashboard works with absolute paths in memory; keep this split when touching `Project.lvclass`'s path-conversion or scan-persistence VIs.
 - **`ContextHelp/ContextHelp.lvlib`** — a DQMH module in its own right (Init/Start/Stop Module, broadcast/request events) that powers the "DQMH Context Help" panel for viewing/editing project, library, and VI descriptions in place.
 - **`DQMH Scripting Plugins/`** — one folder per DQMH Framework scripting plugin Panther Dashboard contributes (Add/Rename/Duplicate Module, Create/Rename/Duplicate/Remove/Convert Event, Add Helper Loop, Create Module Template, Create RT Tester, New Unit Test). `PantherDashboard Scripting Hooks/Panther Dasboard Scripting Hooks.lvlib` is the glue these plugins use to call back into a running Panther Dashboard instance (check it's running, add/remove/refresh a module, highlight an item, update status) so the dashboard stays in sync when DQMH's own UI is used directly.
 - **`Controls/`** — shared custom controls/type defs (toolbar icons as `.ctl` boolean/picture controls, the module/event enums, listbox типы) reused across the dashboard and plugin UIs; organized into subfolders (`Event`, `Module`, `Antidoc`, `Help`, `Other`) in the `.lvproj` even though the files sit flat in `src/LabVIEW/Controls/`.
