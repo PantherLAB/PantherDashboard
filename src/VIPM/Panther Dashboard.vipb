@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2022-05-15 18:52:28" Modified_Date="2026-09-21 11:47:15" Creator="Enrique Noe Arias" Comments="" ID="8747c79d6a03ed666619d95de88513ca">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2022-05-15 18:52:28" Modified_Date="2026-12-23 20:10:00" Creator="Enrique Noe Arias" Comments="" ID="5411abf64795a79b4457a7336d314a80">
   <Library_General_Settings>
     <Package_File_Name>PantherLAB_lib_Panther_Dashboard</Package_File_Name>
-    <Library_Version>9.4.9.79</Library_Version>
+    <Library_Version>9.4.9.81</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\LabVIEW</Library_Source_Folder>
     <Library_Output_Folder>Z:\GitClones\Package\Panther Dashboard</Library_Output_Folder>
@@ -24,9 +24,10 @@
       <External_Dependencies>ni_tree_map &gt;= 2.2.0.19</External_Dependencies>
       <External_Dependencies>oglib_array &gt;= 6.0.1.20</External_Dependencies>
       <External_Dependencies>oglib_error &gt;= 6.0.0.26</External_Dependencies>
-      <External_Dependencies>oglib_lvdata &gt;= 6.0.0.45</External_Dependencies>
-      <External_Dependencies>pantherlab_lib_panther_constants_and_errors &gt;= 1.0.2.5</External_Dependencies>
+      <External_Dependencies>oglib_lvdata &gt;= 6.0.1.50</External_Dependencies>
+      <External_Dependencies>pantherlab_lib_panther_constants_and_errors &gt;= 1.0.5.10</External_Dependencies>
       <External_Dependencies>wovalab_lib_antidoc &gt;= 3.3.2.887</External_Dependencies>
+      <External_Dependencies>wovalab_lib_antidoc_add_on_labview_project_documentation &gt;= 3.3.0.411</External_Dependencies>
       <External_Dependencies>wovalab_lib_asciidoc_for_labview &gt;= 1.12.1.492</External_Dependencies>
       <Direct_Dependencies>delacor_lib_delacor_qmh_event_scripter-7.1.2.1547</Direct_Dependencies>
       <Direct_Dependencies>delacor_lib_qmh-7.1.2.1547</Direct_Dependencies>
@@ -35,9 +36,10 @@
       <Direct_Dependencies>ni_tree_map-2.2.0.19</Direct_Dependencies>
       <Direct_Dependencies>oglib_array-6.0.1.20</Direct_Dependencies>
       <Direct_Dependencies>oglib_error-6.0.0.26</Direct_Dependencies>
-      <Direct_Dependencies>oglib_lvdata-6.0.0.45</Direct_Dependencies>
-      <Direct_Dependencies>pantherlab_lib_panther_constants_and_errors-1.0.2.5</Direct_Dependencies>
+      <Direct_Dependencies>oglib_lvdata-6.0.1.50</Direct_Dependencies>
+      <Direct_Dependencies>pantherlab_lib_panther_constants_and_errors-1.0.5.10</Direct_Dependencies>
       <Direct_Dependencies>wovalab_lib_antidoc-3.3.2.887</Direct_Dependencies>
+      <Direct_Dependencies>wovalab_lib_antidoc_add_on_labview_project_documentation-3.3.0.411</Direct_Dependencies>
       <Direct_Dependencies>wovalab_lib_asciidoc_for_labview-1.12.1.492</Direct_Dependencies>
     </Package_Dependencies>
     <Custom_Action_VIs>
@@ -89,15 +91,32 @@ Let's discuss your projects. Schedule a meeting today and....
       <Copyright/>
       <Packager>Enrique Noe Arias - PantherLAB</Packager>
       <URL>https://github.com/PantherLAB/PantherDashboard</URL>
-      <Release_Notes>Hot FIX
--The Unit Test icon was almost invisible because splitter.
--Set the Panther Dashboard Version in the Library.
+      <Release_Notes>## Relative paths in the PantherScan file
+- `PantherScan.&lt;target&gt;.bin` is now written with paths relative to the LabVIEW project, while Panther Dashboard works with absolute paths during use.
+- The goal is to let several developers work on the same project without cloning it to the same absolute path.
+- Added `Convert Paths to Absolute.vi`, `Convert Paths to Relative.vi` and `Convert Project Paths.vi` to `Project.lvclass`.
+- Updated `Write Project to File.vi` to use the path conversion.
 
-New Features
+## Unit tests
+- Added two LUnit tests for the path conversion (to absolute and to relative) in `Unit Tests/Project Path Conversion`.
 
-Create Constant VIs and Error VIs at the project level directly from the Panther Dashboard.
+## Fixes and improvements
+- References are now closed before new ones are updated in the helper loop.
+- Small optimization in `Remove Module from Project.vi` for invalid selections.
+- Removed the Save Instrument invoke node from "Close All Opened Modules" in the project right-click menu.
+- Simplified the right-click menu items for modules.
+- Fixed a version mismatch between the library and the code.
+- Added a missing dependency to the VIPC file.
 
-Close All Opened Modules. Panther Dashboard now tracks modules that are opened by double-clicking to view their block diagrams. By right-clicking the project and selecting the new Close Opened Modules menu option, you can automatically close all tracked modules and clear their open status flags.
+## Cleanup
+- Removed the unused "Add DQMH Module to Current Scan" request, its argument cluster and its related references.
+- Updated the sample test project (`To Test PDash.lvproj`).
+
+## Documentation
+- Added `CLAUDE.md` with project guidance for Claude Code.
+- `CLAUDE.md` now requires LUnit for unit tests.
+- The source code must remain in LabVIEW 2020. It may be edited in LabVIEW 2024 or later if the files are saved back to 2020.
+- `docs/Readme.md` now announces relative path support and no longer requires an identical clone path.
 </Release_Notes>
     </Description>
     <Destinations>
@@ -223,6 +242,12 @@ Close All Opened Modules. Panther Dashboard now tracks modules that are opened b
       </Exclusions>
       <Exclusions>
         <Path>.lvversion</Path>
+      </Exclusions>
+      <Exclusions>
+        <Path>.Panther Dashboard for DQMH.UserState</Path>
+      </Exclusions>
+      <Exclusions>
+        <Path>Unit Tests</Path>
       </Exclusions>
       <Place_Folder_Contents>
         <Path/>
