@@ -1,11 +1,95 @@
 ---
 ---
-@import "jekyll-theme-minimal";
-@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Lato:wght@300;400;700&display=swap");
 
-body { background:#fff; color:#333; font-family:"Lato",sans-serif; }
-h1,h2,h3,h4 { font-family:"Didact Gothic",sans-serif; color:#1a1a1a; }
-header { background:#1a1a1a; border-bottom:4px solid #ffcc00; }
-header h1, header h2 { color:#ffcc00; }
-a { color:#c79f00; } a:hover { color:#ffcc00; }
-code, pre { background:#f7f7f7; color:#333; }
+@import "jekyll-theme-minimal";
+@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap");
+
+// Colores de pantherlab.com.mx
+$panther-yellow: #ffcc00;
+$panther-yellow-dark: #8a6d00; // amarillo oscurecido: legible como texto sobre blanco
+$panther-ink: #1a1a1a;
+$panther-text: #3e3e3e;
+$panther-muted: #777777;
+$panther-soft: #f7f7f7;
+
+body {
+  font-family: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  color: $panther-text;
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Didact Gothic", "Lato", sans-serif;
+  color: $panther-ink;
+  font-weight: 400;
+}
+
+section h2 {
+  padding-bottom: 6px;
+  border-bottom: 3px solid $panther-yellow;
+  display: inline-block;
+  margin-top: 1.6em;
+}
+
+strong { color: $panther-ink; }
+
+a {
+  color: $panther-yellow-dark;
+  text-decoration: underline;
+  text-decoration-color: rgba($panther-yellow, 0.7);
+  text-underline-offset: 3px;
+}
+a:hover, a:focus {
+  color: $panther-ink;
+  text-decoration-color: $panther-yellow;
+}
+
+// Barra lateral
+header {
+  h1 a { color: $panther-ink; text-decoration: none; }
+  img { max-width: 220px; margin: 0 0 12px; }
+  p { color: $panther-muted; }
+  .view a {
+    display: inline-block;
+    padding: 8px 14px;
+    background: $panther-ink;
+    color: $panther-yellow;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    small { color: #ccc; }
+  }
+  .view a:hover { background: $panther-yellow; color: $panther-ink; small { color: $panther-ink; } }
+}
+
+// Código
+code, pre {
+  background: $panther-soft;
+  color: $panther-ink;
+}
+pre { border-left: 4px solid $panther-yellow; border-radius: 0 4px 4px 0; }
+
+blockquote { border-left: 4px solid $panther-yellow; color: $panther-text; }
+
+table th { background: $panther-ink; color: #fff; }
+table th, table td { border-color: #e5e5e5; }
+
+hr { background: $panther-yellow; height: 3px; }
+
+footer, footer a { color: $panther-muted; }
+/* Panther Dashboard Glyphs: 16x16 px originals, scaled x2 with crisp pixels */
+td img[src*="/Panther%20Dashboard/Panther%20Dashboard/"] {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+/* Panther Dashboard Buttons: 200x200 px originals (one is 256x256), scaled down */
+td img[src*="/docs/assets/Icons/"] {
+  width: 48px;
+  height: 48px;
+  max-width: none;
+  vertical-align: middle;
+}
