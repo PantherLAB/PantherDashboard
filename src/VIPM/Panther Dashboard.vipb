@@ -1,7 +1,7 @@
-<VI_Package_Builder_Settings Version="2020.1" Created_Date="2022-05-15 18:52:28" Modified_Date="2026-12-23 20:10:00" Creator="Enrique Noe Arias" Comments="" ID="5411abf64795a79b4457a7336d314a80">
+<VI_Package_Builder_Settings Version="2020.1" Created_Date="2022-05-15 18:52:28" Modified_Date="2026-12-24 12:24:46" Creator="Enrique Noe Arias" Comments="" ID="fc36162f510e0583718b4be03ea07924">
   <Library_General_Settings>
     <Package_File_Name>PantherLAB_lib_Panther_Dashboard</Package_File_Name>
-    <Library_Version>9.4.9.81</Library_Version>
+    <Library_Version>9.4.10.82</Library_Version>
     <Auto_Increment_Version>false</Auto_Increment_Version>
     <Library_Source_Folder>..\LabVIEW</Library_Source_Folder>
     <Library_Output_Folder>Z:\GitClones\Package\Panther Dashboard</Library_Output_Folder>
@@ -107,16 +107,14 @@ Let's discuss your projects. Schedule a meeting today and....
 - Simplified the right-click menu items for modules.
 - Fixed a version mismatch between the library and the code.
 - Added a missing dependency to the VIPC file.
+- Change XNode Error Ring to Error to cluster approach, it seems these vis are the root cause of the "error cluster.ctl" front panel opened when launching Panther Dashboard in newer versions
 
 ## Cleanup
 - Removed the unused "Add DQMH Module to Current Scan" request, its argument cluster and its related references.
 - Updated the sample test project (`To Test PDash.lvproj`).
 
 ## Documentation
-- Added `CLAUDE.md` with project guidance for Claude Code.
-- `CLAUDE.md` now requires LUnit for unit tests.
-- The source code must remain in LabVIEW 2020. It may be edited in LabVIEW 2024 or later if the files are saved back to 2020.
-- `docs/Readme.md` now announces relative path support and no longer requires an identical clone path.
+ `docs/Readme.md` now announces relative path support and no longer requires an identical clone path.
 </Release_Notes>
     </Description>
     <Destinations>
