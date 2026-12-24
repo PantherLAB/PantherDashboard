@@ -1,20 +1,11 @@
 ---
 ---
+@import "jekyll-theme-hacker";
+@import url("https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Lato:wght@300;400;700&display=swap");
 
-@import 'jekyll-theme-hacker';
-
-/* Panther Dashboard Glyphs: 16x16 px originals, scaled x2 with crisp pixels */
-td img[src*="/Panther%20Dashboard/Panther%20Dashboard/"] {
-  width: 32px;
-  height: 32px;
-  image-rendering: pixelated;
-  vertical-align: middle;
-}
-
-/* Panther Dashboard Buttons: 200x200 px originals (one is 256x256), scaled down */
-td img[src*="/docs/assets/Icons/"] {
-  width: 48px;
-  height: 48px;
-  max-width: none;
-  vertical-align: middle;
-}
+body { background:#fff; color:#333; font-family:"Lato",sans-serif; }
+h1,h2,h3,h4 { font-family:"Didact Gothic",sans-serif; color:#1a1a1a; }
+header { background:#1a1a1a; border-bottom:4px solid #ffcc00; }
+header h1, header h2 { color:#ffcc00; }
+a { color:#c79f00; } a:hover { color:#ffcc00; }
+code, pre { background:#f7f7f7; color:#333; }
