@@ -1,0 +1,20 @@
+---
+---
+
+@import 'jekyll-theme-hacker';
+
+/* Panther Dashboard Glyphs: 16x16 px originals, scaled x2 with crisp pixels */
+td img[src*="/Panther%20Dashboard/Panther%20Dashboard/"] {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+/* Panther Dashboard Buttons: 200x200 px originals (one is 256x256), scaled down */
+td img[src*="/docs/assets/Icons/"] {
+  width: 48px;
+  height: 48px;
+  max-width: none;
+  vertical-align: middle;
+}
